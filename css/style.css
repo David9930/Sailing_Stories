@@ -131,7 +131,7 @@ section.alt { background: var(--navy-deep); }
 .route span { font-size: .95rem; color: var(--rope); }
 
 .excerpt { max-width: 720px; margin: 0 auto; }
-.excerpt p:first-of-type::first-letter { font-family: var(--f-title); float: left; font-size: 3.6em; line-height: .85; padding: 6px 10px 0 0; color: var(--gold); }
+.excerpt p:first-of-type:not(.lead-line)::first-letter { font-family: var(--f-title); float: left; font-size: 3.6em; line-height: .85; padding: 6px 10px 0 0; color: var(--gold); }
 
 .cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
 .cast div { border-left: 2px solid var(--brass); padding-left: 14px; }

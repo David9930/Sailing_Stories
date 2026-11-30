@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank You | Derek Devon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Derek <span>Devon</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#books">Books</a>
+      <a href="it-girl.html">It Girl GPS</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#newsletter">Newsletter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:72px">
+    <div class="wrap excerpt" style="text-align:center">
+      <div class="eyebrow">Welcome Aboard</div>
+      <div class="rule center">&#9670;</div>
+      <h1>Thank You</h1>
+      <p class="tagline" id="msg">Your book is ready. Collect it from BookFunnel below.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-buy" id="dl" href="index.html#books">Download Your Book</a>
+      </div>
+      <p class="note-small" style="margin-top:1.2em">BookFunnel will help you send it to Kindle, Kobo, Apple Books, Nook or any reading app. A receipt from Stripe is on its way to your email.</p>
+      <p class="note-small">Trouble downloading? BookFunnel support is on the download page, or reply to your receipt email.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="nav" aria-label="Footer">
+      <a href="index.html#books">Books</a>
+      <a href="it-girl.html">It Girl GPS</a>
+      <a href="index.html#about">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <p>&copy; 2026 Derek Devon. AI co-authored works, registered at <a href="https://ati-registry.org">ati-registry.org</a>.</p>
+  </div>
+</footer>
+
+<script>
+  // Stripe Payment Link success URL: https://<site>/thank-you.html?book=billy  (or ?book=solo-sail)
+  // TODO: replace the BookFunnel URLs below with the real delivery links.
+  var BOOKS = {
+    'billy':     { title: 'The Billy Brookwater Story', url: 'https://dl.bookfunnel.com/REPLACE-BILLY' },
+    'solo-sail': { title: "A Sailor's Final Solo Sail", url: 'https://dl.bookfunnel.com/REPLACE-SOLO' }
+  };
+  var b = BOOKS[new URLSearchParams(location.search).get('book')];
+  if (b) {
+    document.getElementById('msg').textContent = b.title + ' is ready. Collect it from BookFunnel below.';
+    document.getElementById('dl').href = b.url;
+  }
+</script>
+</body>
+</html>

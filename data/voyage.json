@@ -1,0 +1,41 @@
+{
+  "_readme": "Edit itGirl.positions to post a new report (newest last). Set sample:false once real positions are in. lat/lon are decimal degrees (S and W negative).",
+  "itGirl": {
+    "sample": true,
+    "positions": [
+      { "date": "2026-11-20", "lat": 32.30, "lon": -64.78, "note": "Sample entry. St. George's, Bermuda. Fuel, water, fresh bread." },
+      { "date": "2026-11-25", "lat": 28.10, "lon": -65.40, "note": "Sample entry. Noon sight. Wind NE 15, two reefs, all well aboard." },
+      { "date": "2026-11-29", "lat": 24.60, "lon": -66.10, "note": "Sample entry. Flying fish on deck at dawn. Trades filling in." }
+    ]
+  },
+  "routes": {
+    "billy": {
+      "title": "The Billy Brookwater Story",
+      "url": "books/billy-brookwater.html",
+      "color": "#E3A940",
+      "stops": [
+        { "name": "Savannah, Georgia", "lat": 32.08, "lon": -81.09, "note": "Fellows Boat Yard and Hurricane Hole Marina" },
+        { "name": "Freeport, Bahamas", "lat": 26.53, "lon": -78.70, "note": "First landfall, and Poppa Wolf" },
+        { "name": "Staniel Cay, Exumas", "lat": 24.17, "lon": -76.44, "note": "Becalmed, and forty feet up" },
+        { "name": "Long Island, Bahamas", "lat": 22.90, "lon": -74.95, "note": "Green water" },
+        { "name": "Crooked Island", "lat": 22.75, "lon": -74.20, "note": "Two days of repairs" },
+        { "name": "Old San Juan, Puerto Rico", "lat": 18.466, "lon": -66.11, "note": "El Morro and the man in the dark jacket" },
+        { "name": "Road Town, Tortola", "lat": 18.425, "lon": -64.62, "note": "The British Virgin Islands at last" },
+        { "name": "Belmont Bay, Tortola", "lat": 18.437, "lon": -64.715, "note": "Belmont House" }
+      ]
+    },
+    "solo": {
+      "title": "A Sailor's Final Solo Sail",
+      "url": "books/sailors-final-solo-sail.html",
+      "color": "#2E7FA8",
+      "stops": [
+        { "name": "Portland, Maine", "lat": 43.66, "lon": -70.25, "note": "Munjoy Hill, where Josephine waits" },
+        { "name": "Bermuda", "lat": 32.30, "lon": -64.78, "note": "Last landfall" },
+        { "name": "Day 31, becalmed", "lat": 33.0, "lon": -42.0, "note": "About 33°N 42°W. SEARCHING." },
+        { "name": "Horta, Faial", "lat": 38.53, "lon": -28.63, "note": "Father Ricardo's church" },
+        { "name": "Pico", "lat": 38.53, "lon": -28.52, "note": "The whales in the channel" },
+        { "name": "Ponta Delgada, São Miguel", "lat": 37.74, "lon": -25.67, "note": "Where the Elpis is towed" }
+      ]
+    }
+  }
+}

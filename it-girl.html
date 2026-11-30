@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>It Girl GPS | Derek Devon</title>
+  <meta name="description" content="Follow It Girl, Derek Devon's 41-foot ketch, on a solo circumnavigation, and see the real harbours from the novellas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #map { height: 62vh; min-height: 380px; border: 1px solid rgba(227,169,64,.35); border-radius: 4px; background: var(--navy-deep); }
+    .layers { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+    .layers button { font-family: var(--f-title); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; padding: .6em 1.1em; border-radius: 3px; border: 1px solid var(--rope); background: transparent; color: var(--rope); cursor: pointer; }
+    .layers button[aria-pressed="true"] { color: var(--midnight); background: var(--c, var(--gold)); border-color: var(--c, var(--gold)); }
+    .sample-banner { border: 1px dashed var(--ember); color: var(--cream); padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; font-size: 1rem; }
+    .logbook { display: grid; gap: 14px; }
+    .logbook .log { background: var(--navy); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--navy); color: var(--cream); }
+    .leaflet-popup-content { font-family: var(--f-body); font-size: 1rem; }
+    .leaflet-popup-content b { font-family: var(--f-title); font-weight: 600; }
+    .leaflet-container a.leaflet-popup-close-button { color: var(--rope); }
+    .leaflet-control-attribution { background: rgba(10,22,38,.8) !important; color: var(--rope); }
+    .leaflet-control-attribution a { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Derek <span>Devon</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#books">Books</a>
+      <a href="it-girl.html" aria-current="page">It Girl GPS</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#newsletter">Newsletter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:32px">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px">
+        <div class="eyebrow">Live from the Voyage</div>
+        <h1>Where Is It Girl?</h1>
+        <p class="tagline">A 41-foot Morgan Out Island ketch, one sailor, a sextant, and the whole world to go round.</p>
+      </div>
+
+      <div id="sample" class="sample-banner" hidden>Sample positions shown. Real noon reports from It Girl will appear here soon.</div>
+
+      <div class="layers" role="group" aria-label="Map layers">
+        <button type="button" data-layer="itGirl" aria-pressed="true" style="--c:#E07A24">It Girl's Track</button>
+        <button type="button" data-layer="billy" aria-pressed="true" style="--c:#E3A940">Billy Brookwater Route</button>
+        <button type="button" data-layer="solo" aria-pressed="true" style="--c:#2E7FA8">Solo Sail Route</button>
+      </div>
+      <div id="map" role="region" aria-label="Voyage chart"></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="eyebrow">Ship's Log</div>
+        <h2>Position Reports</h2>
+        <div id="logbook" class="logbook"><p class="note-small">Loading the log...</p></div>
+      </div>
+      <div class="panel">
+        <h3>About It Girl</h3>
+        <p>Derek is single-handing <em>It Girl</em> around the world with a sextant, a paper almanac and a mechanical diesel. He writes from marinas and anchorages between passages, among the same salt air, harbour gossip and unlikely strangers that fill the books.</p>
+        <p>When It Girl sails into a harbour from one of the novellas, it gets a pin on the chart.</p>
+        <div class="btn-row">
+          <a class="btn" href="index.html#books">The Books</a>
+          <a class="btn btn-buy" href="index.html#newsletter">Get Dispatches</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="nav" aria-label="Footer">
+      <a href="index.html#books">Books</a>
+      <a href="it-girl.html">It Girl GPS</a>
+      <a href="index.html#about">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <p>&copy; 2026 Derek Devon. AI co-authored works, registered at <a href="https://ati-registry.org">ati-registry.org</a>.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = (v, pos, neg) => {
+    const a = Math.abs(v), d = Math.floor(a), m = ((a - d) * 60).toFixed(1);
+    return d + '°' + m.padStart(4, '0') + '′' + (v >= 0 ? pos : neg);
+  };
+  const posText = p => fmt(p.lat, 'N', 'S') + ' ' + fmt(p.lon, 'E', 'W');
+
+  const map = L.map('map', { worldCopyJump: true, scrollWheelZoom: false }).setView([28, -55], 3);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 12, subdomains: 'abcd',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+
+  const layers = {};
+
+  function routeLayer(r) {
+    const g = L.layerGroup();
+    const pts = r.stops.map(s => [s.lat, s.lon]);
+    L.polyline(pts, { color: r.color, weight: 2, dashArray: '6 6', opacity: .9 }).addTo(g);
+    r.stops.forEach(s => {
+      L.circleMarker([s.lat, s.lon], { radius: 6, color: r.color, fillColor: r.color, fillOpacity: .85, weight: 1 })
+        .bindPopup('<b>' + esc(s.name) + '</b><br>' + esc(s.note) + '<br><a href="' + esc(r.url) + '">' + esc(r.title) + '</a>')
+        .addTo(g);
+    });
+    return g;
+  }
+
+  function itGirlLayer(d) {
+    const g = L.layerGroup();
+    const pts = d.positions.map(p => [p.lat, p.lon]);
+    if (pts.length > 1) L.polyline(pts, { color: '#E07A24', weight: 3 }).addTo(g);
+    d.positions.forEach((p, i) => {
+      const last = i === d.positions.length - 1;
+      L.circleMarker([p.lat, p.lon], { radius: last ? 9 : 4, color: '#fff', weight: last ? 2 : 1, fillColor: '#E07A24', fillOpacity: 1 })
+        .bindPopup('<b>' + (last ? 'It Girl, latest' : 'It Girl') + '</b><br>' + esc(p.date) + '<br>' + posText(p) + '<br>' + esc(p.note))
+        .addTo(g);
+    });
+    return g;
+  }
+
+  function renderLog(d) {
+    const box = document.getElementById('logbook');
+    box.innerHTML = d.positions.slice().reverse().map(p =>
+      '<div class="log"><b>' + esc(p.date) + ' &middot; ' + posText(p) + '</b>' + esc(p.note) + '</div>'
+    ).join('') || '<p class="note-small">No reports yet.</p>';
+  }
+
+  fetch('data/voyage.json', { cache: 'no-cache' })
+    .then(r => r.json())
+    .then(data => {
+      layers.itGirl = itGirlLayer(data.itGirl);
+      Object.keys(data.routes).forEach(k => { layers[k] = routeLayer(data.routes[k]); });
+      Object.values(layers).forEach(l => l.addTo(map));
+      if (data.itGirl.sample) document.getElementById('sample').hidden = false;
+      renderLog(data.itGirl);
+
+      // ?route=billy or ?route=solo focuses one book's route
+      const focus = new URLSearchParams(location.search).get('route');
+      if (focus && data.routes[focus]) {
+        map.fitBounds(data.routes[focus].stops.map(s => [s.lat, s.lon]), { padding: [40, 40] });
+      } else {
+        const all = [];
+        Object.values(data.routes).forEach(r => r.stops.forEach(s => all.push([s.lat, s.lon])));
+        data.itGirl.positions.forEach(p => all.push([p.lat, p.lon]));
+        map.fitBounds(all, { padding: [30, 30] });
+      }
+    })
+    .catch(() => {
+      document.getElementById('logbook').innerHTML = '<p class="note-small">The log could not be loaded.</p>';
+    });
+
+  document.querySelectorAll('.layers button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const l = layers[btn.dataset.layer];
+      if (!l) return;
+      const on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      on ? map.removeLayer(l) : l.addTo(map);
+    });
+  });
+})();
+</script>
+</body>
+</html>
